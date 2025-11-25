@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fact_sales
+    description: "Unified long-format sales fact table"
+    columns:
+      - name: drug_code
+        tests: [not_null]
+
+  - name: dim_drugs
+    description: "Unique drug list and metadata"
+    columns:
+      - name: drug_name
+        tests: [not_null]

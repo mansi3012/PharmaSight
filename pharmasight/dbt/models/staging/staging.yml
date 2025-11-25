@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_salesdaily
+    columns:
+      - name: sales_date
+        tests: [not_null]
+
+  - name: stg_side_effects
+    columns:
+      - name: drug_name
+        tests: [not_null]

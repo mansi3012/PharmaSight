@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: pharmasight_raw
+    description: "Mocked raw data source represented by dbt seeds."
+    tables:
+      - name: salesdaily
+      - name: salesweekly
+      - name: salesmonthly
+      - name: saleshourly
+      - name: drugs_side_effects_drugs_com
+      - name: drugs_cleaned_dataset
+
+models:
+  - name: stg_salesdaily
+    description: "Staging model for daily sales data."
+  - name: stg_salesweekly
+    description: "Staging model for weekly sales data."
+  - name: stg_salesmonthly
+    description: "Staging model for monthly sales data."
+  - name: stg_saleshourly
+    description: "Staging model for hourly sales data."
+  - name: stg_side_effects
+    description: "Staging model for drug side-effects data."
+
+  - name: fact_sales
+    description: "Long-format sales fact table created by unpivoting drug category columns."
+
+  - name: dim_drugs
+    description: "Dimension table of unique drug names and metadata."
+
+  - name: kpi_total_units_per_drug
+    description: "KPI: Total units sold per drug category."
+
+  - name: kpi_top5_drugs
+    description: "KPI: Top 5 highest-selling drug categories."
+
+  - name: kpi_monthly_sales_trend
+    description: "KPI: Monthly sales trend across years."
+
+  - name: kpi_most_common_side_effects
+    description: "KPI: Most commonly reported side effects."

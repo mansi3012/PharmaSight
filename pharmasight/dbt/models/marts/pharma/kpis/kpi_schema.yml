@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: kpi_total_units_per_drug
+    description: "Total units sold for each drug category across the full dataset."
+    columns:
+      - name: drug_code
+        tests: [not_null]
+
+  - name: kpi_top5_drugs
+    description: "Top 5 drug categories with the highest total units sold."
+    columns:
+      - name: drug_code
+        tests: [not_null]
+
+  - name: kpi_monthly_sales_trend
+    description: "Monthly sales trend aggregated over 2014–2019."
+    columns:
+      - name: total_units_sold
+        tests: [not_null]
+
+  - name: kpi_most_common_side_effects
+    description: "Most commonly reported side effects across all drugs."
+    columns:
+      - name: side_effect
+        tests: [not_null]
